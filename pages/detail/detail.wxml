@@ -1,0 +1,66 @@
+<view class="page {{isSharedNote ? 'page-shared' : ''}}">
+  <!-- 共享卡片模式 -->
+  <view class="note-card {{isSharedNote ? 'shared-card' : ''}}">
+    <image wx:if="{{note.image}}" src="{{note.image}}" mode="aspectFill" class="hero-img" />
+
+    <view class="audio-bar" wx:if="{{note.audioPath}}" bindtap="playAudio">
+      <text class="audio-icon">{{playing ? '🔊' : '🎙'}}</text>
+      <text class="audio-hint">{{playing ? '播放中...' : '点击播放语音'}}</text>
+    </view>
+
+    <view class="tag-row">
+      <text class="tag-pill" wx:for="{{note.tagNames}}" wx:key="*this" wx:for-item="tn" wx:for-index="ti" style="background:{{tagColors[ti]}}15; color:{{tagColors[ti]}};">{{tn}}</text>
+    </view>
+
+    <text class="date-info">{{note.date}} {{note.time}}</text>
+
+    <view class="content-wrap" bindtap="{{isOwner ? 'onDoubleTap' : ''}}">
+      <text class="content-text">{{note.content}}</text>
+    </view>
+  </view>
+
+  <!-- 社交行：点赞 + 评论（始终显示） -->
+  <view class="social-row">
+    <view class="social-btn {{liked ? 'social-active' : ''}}" bindtap="toggleLike" data-disabled="{{isOwner}}">
+      <view class="soc-icon soc-icon-like {{liked ? 'soc-icon-like-active' : ''}}"></view>
+      <text class="social-count">{{likeCount || 0}}</text>
+    </view>
+    <view class="social-btn">
+      <view class="soc-icon soc-icon-comment"></view>
+      <text class="social-count">{{comments.length || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="comments-section" wx:if="{{comments.length > 0}}">
+    <view class="comment-card" wx:for="{{comments}}" wx:key="_id">
+      <text class="cmt-author">{{item.nickname || '匿名'}}</text>
+      <text class="cmt-content">{{item.content}}</text>
+      <text class="cmt-time">{{item.time}}</text>
+    </view>
+  </view>
+
+  <!-- 写评论（仅非作者可评） -->
+  <view class="comment-input-row" wx:if="{{!isOwner}}">
+    <input class="comment-input" value="{{commentText}}" bindinput="onCommentInput" placeholder="写评论..." />
+    <view class="comment-send" bindtap="sendComment">发送</view>
+  </view>
+
+  <!-- 来自分享 → 查看TA的更多笔记 -->
+  <view class="from-bar" wx:if="{{isSharedNote}}" bindtap="viewPublicNotes">
+    <text class="from-text">查看TA的公开笔记 →</text>
+  </view>
+
+  <!-- 底部操作栏（仅作者可见） -->
+  <view class="bottom-fixed" wx:if="{{!isSharedNote && isOwner}}">
+    <view class="bf-btn bf-fav {{note.isFavorite ? 'bf-fav-active' : ''}}" bindtap="toggleFavorite">
+      <text class="bf-label">{{note.isFavorite ? '★ 已收藏' : '☆ 收藏'}}</text>
+    </view>
+    <view class="bf-btn bf-del" bindtap="deleteNote">
+      <text class="bf-label">删除</text>
+    </view>
+    <button class="bf-btn bf-share" open-type="share">
+      <text class="bf-label">分享</text>
+    </button>
+  </view>
+</view>

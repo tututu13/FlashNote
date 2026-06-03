@@ -1,0 +1,75 @@
+<view class="page">
+  <!-- 录音状态提示 -->
+  <view class="recording-bar" wx:if="{{recording}}">
+    <view class="recording-pulse"></view>
+    <text class="recording-text">🎤 录音中...</text>
+    <text class="recording-hint">松手保存</text>
+  </view>
+
+  <view class="image-area" wx:if="{{image}}">
+    <image src="{{image}}" mode="aspectFill" class="preview-img" />
+  </view>
+
+  <view class="editor-wrap">
+    <textarea value="{{content}}" bindinput="onInput" placeholder="写点什么... 键盘上点 🎤 语音输入" auto-focus="{{true}}" maxlength="-1" />
+    <!-- 空闲态：提示文字在上，波形条在下 -->
+    <view class="voice-bar-idle" wx:if="{{!recording && !audioPath}}"
+      bindtouchstart="voiceStart" bindtouchend="voiceEnd">
+      <text class="vbi-hint">长按录音</text>
+      <view class="voice-bar">
+        <view class="vwf-bg"></view>
+      </view>
+    </view>
+    <!-- 已录制：仅显示标识+删除 -->
+    <view class="voice-done" wx:elif="{{audioPath}}">
+      <text class="vd-label">🎙 已录制语音</text>
+      <text class="vd-del" catchtap="removeAudio">删除</text>
+    </view>
+  </view>
+
+  <!-- 标签 -->
+  <view class="tag-center" bindtap="openTagPicker">
+    <view class="tag-chips">
+      <text class="tag-pill" wx:for="{{selectedTagNames}}" wx:key="*this" wx:for-item="tn" wx:for-index="ti" style="background:{{selectedTagColors[ti]}}15; color:{{selectedTagColors[ti]}}; border-color:{{selectedTagColors[ti]}}30;">{{tn}}</text>
+      <text class="tag-pill tag-add" wx:if="{{selectedTagNames.length === 0}}">选择标签</text>
+    </view>
+  </view>
+
+  <!-- 公开/私密切换 -->
+  <view class="vis-row">
+    <text class="vis-label">可见性</text>
+    <view class="vis-toggle {{isPublic ? 'vis-on' : 'vis-off'}}" bindtap="toggleVis">
+      <view class="vis-knob"></view>
+    </view>
+    <text class="vis-text">{{isPublic ? '公开' : '私密'}}</text>
+  </view>
+
+  <!-- 底部固定操作栏 -->
+  <view class="bottom-fixed">
+    <button class="bf-btn bf-cancel" bindtap="cancel">取消</button>
+    <button class="bf-btn bf-save" bindtap="save">保存</button>
+  </view>
+
+  <!-- 标签选择弹窗 -->
+  <view class="tag-overlay" wx:if="{{showTagPicker}}">
+    <view class="tag-picker">
+      <text class="tp-title">选择标签（可多选）</text>
+      <view class="tp-grid">
+        <view class="tp-item {{item.selected ? 'tp-active' : ''}}" wx:for="{{allTags}}" wx:key="key" bindtap="toggleTag" data-key="{{item.key}}" data-name="{{item.name}}">
+          <view class="tp-dot" style="background:{{item.color}};"></view>
+          <text class="tp-name">{{item.name}}</text>
+          <view class="tp-check" wx:if="{{item.selected}}">✓</view>
+          <text class="tp-remove" wx:if="{{item.canDelete}}" catchtap="confirmDeleteTag" data-key="{{item.key}}">×</text>
+        </view>
+      </view>
+      <view class="tp-new-row">
+        <input class="tp-input" value="{{newTagName}}" bindinput="onNewTagInput" placeholder="新建标签名称" maxlength="10" focus="{{inputFocus}}" />
+        <view class="tp-add-btn" bindtap="createTag">+</view>
+      </view>
+      <view class="tp-actions">
+        <button class="tp-cancel" bindtap="closeTagPicker">取消</button>
+        <button class="tp-done" bindtap="closeTagPicker">完成</button>
+      </view>
+    </view>
+  </view>
+</view>

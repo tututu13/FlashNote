@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/edit/edit",
+    "pages/detail/detail",
+    "pages/public/public"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f0ede8",
+    "navigationBarTitleText": "灵感笔记",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f0ede8"
+  },
+  "style": "v2",
+  "cloud": true,
+  "lazyCodeLoading": "requiredComponents"
+}

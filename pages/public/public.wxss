@@ -1,0 +1,21 @@
+.page { min-height:100vh; background:#0d0d12; padding:4vh 5vw; }
+.header { display:flex; flex-direction:column; align-items:center; padding:4vh 0; }
+.header-avatar { width:140rpx; height:140rpx; border-radius:50%; background:#1a1a1f; }
+.header-name { font-size:36rpx; font-weight:700; color:#e8e4dc; margin-top:2vh; }
+.header-count { font-size:24rpx; color:#6b6870; margin-top:1vh; }
+.note-list { margin-top:2vh; }
+.note-card { background:#1a1a1f; border-radius:24rpx; overflow:hidden; margin-bottom:16rpx; }
+.note-img { width:100%; height:320rpx; }
+.note-body { padding:24rpx; }
+.note-content { font-size:30rpx; color:#e8e4dc; line-height:1.8; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+.note-footer { margin-top:16rpx; }
+.note-date { font-size:24rpx; color:#6b6870; }
+.empty { text-align:center; color:#6b6870; font-size:28rpx; margin-top:8vh; }
+
+@media (prefers-color-scheme: light) {
+  .page { background:#f0ede8; }
+  .note-card { background:#fff; }
+  .header-avatar { background:#fff; }
+  .header-name { color:#1a1612; }
+  .note-content { color:#1a1612; }
+}

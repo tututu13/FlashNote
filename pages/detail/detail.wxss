@@ -1,0 +1,101 @@
+.page { min-height:100vh; background:#0d0d12; padding:3vh 5vw 5vh; display:flex; flex-direction:column; gap:2.5vh; }
+.page-shared { padding:4vh 5vw 12vh; }
+
+/* 笔记卡片 */
+.note-card { display:flex; flex-direction:column; gap:2vh; }
+.shared-card { background:#1a1a1f; border-radius:32rpx; padding:4vh 5vw; box-shadow:0 4px 24px rgba(0,0,0,0.2); }
+
+.hero-img { width:100%; border-radius:28rpx; max-height:35vh; }
+.audio-bar { display:flex; align-items:center; gap:20rpx; padding:28rpx 32rpx; background:#1a2a1a; border-radius:24rpx; }
+.audio-icon { font-size:44rpx; }
+.audio-hint { font-size:28rpx; color:#8a857c; }
+
+.tag-row { display:flex; justify-content:center; gap:2vw; flex-wrap:wrap; }
+.tag-pill { padding:1.2vh 5vw; border-radius:40rpx; font-size:26rpx; }
+
+.date-info { text-align:center; font-size:26rpx; color:#6b6870; }
+
+/* 内容 */
+.content-wrap { }
+.content-text { font-size:34rpx; line-height:2; padding:3vh 4vw; background:#1a1a1f; border-radius:28rpx; white-space:pre-wrap; color:#e8e4dc; min-height:20vh; display:block; }
+.shared-card .content-text { padding:0; background:transparent; min-height:auto; }
+
+/* 社交行 */
+.social-row { display:flex; gap:48rpx; padding:2vh 4vw; justify-content:center; }
+.social-btn { display:flex; align-items:center; gap:12rpx; }
+.social-btn:active { opacity:0.6; }
+
+/* SVG 图标 */
+.soc-icon { width:44rpx; height:44rpx; background-size:contain; background-repeat:no-repeat; background-position:center; flex-shrink:0; }
+.soc-icon-like { background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI2ODcwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwLjg0IDQuNjFhNS41IDUuNSAwIDAgMC03Ljc4IDBMMTIgNS42N2wtMS4wNi0xLjA2YTUuNSA1LjUgMCAwIDAtNy43OCA3Ljc4bDEuMDYgMS4wNkwxMiAyMS4yM2w3Ljc4LTcuNzggMS4wNi0xLjA2YTUuNSA1LjUgMCAwIDAgMC03Ljc4eiIvPjwvc3ZnPg=='); }
+.soc-icon-like-active { background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2UwNDA0MCIgc3Ryb2tlPSIjZTA0MDQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwLjg0IDQuNjFhNS41IDUuNSAwIDAgMC03Ljc4IDBMMTIgNS42N2wtMS4wNi0xLjA2YTUuNSA1LjUgMCAwIDAtNy43OCA3Ljc4bDEuMDYgMS4wNkwxMiAyMS4yM2w3Ljc4LTcuNzggMS4wNi0xLjA2YTUuNSA1LjUgMCAwIDAgMC03Ljc4eiIvPjwvc3ZnPg=='); }
+.soc-icon-comment { background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI2ODcwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIxIDE1YTIgMiAwIDAgMS0yIDJIN2wtNCA0VjVhMiAyIDAgMCAxIDItMmgxNGEyIDIgMCAwIDEgMiAyeiIvPjwvc3ZnPg=='); }
+
+.social-count { font-size:28rpx; color:#6b6870; }
+.social-active .social-count { color:#e04040; }
+
+/* 评论区 */
+.comments-section { margin-bottom:2vh; }
+.comment-card { background:#1a1a1f; border-radius:16rpx; padding:16rpx 20rpx; margin-bottom:12rpx; }
+.cmt-author { font-size:24rpx; color:#b8956a; display:block; margin-bottom:6rpx; }
+.cmt-content { font-size:28rpx; color:#e8e4dc; line-height:1.6; }
+.cmt-time { font-size:20rpx; color:#6b6870; display:block; margin-top:8rpx; }
+
+/* 写评论 */
+.comment-input-row { display:flex; gap:12rpx; align-items:center; margin-bottom:2vh; }
+.comment-input { flex:1; height:72rpx; background:#1a1a1f; border-radius:16rpx; padding:0 20rpx; font-size:28rpx; color:#e8e4dc; }
+.comment-send { background:#b8956a; color:#fff; font-size:26rpx; padding:16rpx 24rpx; border-radius:16rpx; }
+
+@media (prefers-color-scheme: light) {
+  .comment-card { background:#fff; }
+  .comment-input { background:#fff; color:#1a1612; }
+  .cmt-content { color:#1a1612; }
+  .shared-card { background:#fff; }
+  .shared-card .content-text { color:#1a1612; background:transparent; }
+}
+
+.from-bar { display:flex; justify-content:center; padding:2vh 0; }
+.from-text { font-size:28rpx; color:#b8956a; }
+
+/* 底部固定操作栏 */
+.bottom-fixed { position:fixed; bottom:0; left:0; right:0; display:flex; gap:3vw; padding:2.5vh 5vw 4vh; background:#0d0d12; z-index:10; }
+.bf-btn { flex:1; height:7.5vh; border-radius:28rpx; display:flex; align-items:center; justify-content:center; border:none; }
+.bf-label { font-size:30rpx; }
+.bf-fav { background:rgba(255,255,255,0.03); color:#6b6870; }
+.bf-fav-active { background:rgba(196,160,58,0.1); color:#c4a03a; }
+.bf-del { background:rgba(196,64,64,0.06); color:#8a6060; }
+.bf-share { background:rgba(255,255,255,0.03); color:#6b6870; padding:0; margin:0; box-sizing:border-box; }
+.bf-share::after { border:none; }
+
+@media (prefers-color-scheme: light) {
+  .bottom-fixed { background:#f0ede8; }
+  .bf-fav { background:rgba(0,0,0,0.02); color:#9e988e; }
+  .bf-fav-active { background:rgba(196,160,58,0.08); color:#c4a03a; }
+  .bf-del { background:rgba(196,64,64,0.04); color:#a06060; }
+  .bf-share { background:rgba(0,0,0,0.02); color:#9e988e; }
+}
+
+/* ====== 白天模式 ====== */
+@media (prefers-color-scheme: light) {
+  .page { background:#f0ede8; }
+  .content-text { background:#fff; color:#1a1612; }
+  .date-info { color:#9e988e; }
+  .tag-pill { color:#1a1612; }
+  .audio-bar { background:#f0faf0; }
+  .audio-hint { color:#8a857c; }
+}
+
+/* 编辑器行内编辑（保留） */
+.editor-wrap { flex:1; }
+.editor-wrap textarea { width:100%; min-height:25vh; background:#1a1a1f; border-radius:28rpx; padding:3vh 4vw; font-size:34rpx; line-height:2; color:#e8e4dc; }
+.inline-actions { display:flex; gap:3vw; margin-top:2vh; }
+.ia-cancel { flex:1; height:6.5vh; border-radius:28rpx; font-size:28rpx; background:rgba(255,255,255,0.04); color:#6b6870; display:flex; align-items:center; justify-content:center; border:none; padding:0; margin:0; }
+.ia-cancel::after { border:none; }
+.ia-save { flex:1; height:6.5vh; border-radius:28rpx; font-size:28rpx; background:#b8956a; color:#fff; display:flex; align-items:center; justify-content:center; border:none; padding:0; margin:0; }
+.ia-save::after { border:none; }
+
+@media (prefers-color-scheme: light) {
+  .editor-wrap textarea { background:#fff; color:#1a1612; }
+  .ia-cancel { background:rgba(0,0,0,0.03); color:#9e988e; }
+  .ia-save { background:#8b6b4a; }
+}

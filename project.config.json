@@ -1,0 +1,15 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "enhance": true,
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "urlCheck": false,
+    "checkSiteMap": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wxc116dee8dde80e7a",
+  "editorSetting": {}
+}

@@ -1,0 +1,112 @@
+<view class="page" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+  <!-- 顶部栏：头像 + 搜索 + 工具 -->
+  <view class="top-row">
+    <view class="avatar-small" bindtap="goProfile">
+      <image class="avt-img" src="{{avatarUrl}}" mode="aspectFill" />
+    </view>
+    <view class="search-bar">
+      <input class="search-input" value="{{searchQuery}}" bindinput="onSearch" placeholder="搜索笔记..." />
+      <view class="search-clear" wx:if="{{searchQuery}}" bindtap="clearSearch">✕</view>
+    </view>
+<view class="icon-col"><view class="top-icon cal-svg-icon" bindtap="openMonth" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIyMiIgeT0iMjYiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1MCIgcng9IjgiLz48bGluZSB4MT0iMjIiIHkxPSI0MCIgeDI9Ijc4IiB5Mj0iNDAiLz48bGluZSB4MT0iMzYiIHkxPSIxOCIgeDI9IjM2IiB5Mj0iMjgiLz48bGluZSB4MT0iNjQiIHkxPSIxOCIgeDI9IjY0IiB5Mj0iMjgiLz48L2c+PGcgZmlsbD0iIzAwMDAwMCI+PHJlY3QgeD0iMzIiIHk9IjQ5IiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiByeD0iMSIvPjxyZWN0IHg9IjQyIiB5PSI0OSIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI1MiIgeT0iNDkiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+PHJlY3QgeD0iNjIiIHk9IjQ5IiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiByeD0iMSIvPjxyZWN0IHg9IjMyIiB5PSI1OCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI0MiIgeT0iNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+PHJlY3QgeD0iNTIiIHk9IjU4IiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiByeD0iMSIvPjxyZWN0IHg9IjYyIiB5PSI1OCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSIzMiIgeT0iNjciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+PHJlY3QgeD0iNDIiIHk9IjY3IiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiByeD0iMSIvPjwvZz48L3N2Zz4='); background-size:contain; background-repeat:no-repeat; background-position:center;"></view><text class="icon-label">日历</text></view>
+<view class="icon-col"><view class="top-icon tag-icon-lg cal-svg-icon" bindtap="openTagFilter" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNSAxMDAgMTAwIj48c3R5bGU+LnN0cm9rZS1tYWluIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDY7IHN0cm9rZS1saW5lY2FwOiByb3VuZDsgc3Ryb2tlLWxpbmVqb2luOiByb3VuZDsgfTwvc3R5bGU+PGcgY2xhc3M9InN0cm9rZS1tYWluIj48cGF0aCBkPSJNIDM2LDU2IEEgMTksMTkgMCAxLDEgNjQsNTYgQyA2NCw2MiA1OCw2NiA1OCw3MSBMIDQyLDcxIEMgNDIsNjYgMzYsNjIgMzYsNTYgWiIgLz48bGluZSB4MT0iNDIiIHkxPSI3NiIgeDI9IjU4IiB5Mj0iNzYiIC8+PHBhdGggZD0iTSA0NCw4MSBDIDQ0LDgyIDU2LDgyIDU2LDgxIiAvPjxnPjxsaW5lIHgxPSI1MCIgeTE9IjIxIiB4Mj0iNTAiIHkyPSIxMiIgLz48bGluZSB4MT0iNTAiIHkxPSIyMSIgeDI9IjUwIiB5Mj0iMTIiIHRyYW5zZm9ybT0icm90YXRlKDI1IDUwIDQ4KSIgLz48bGluZSB4MT0iNTAiIHkxPSIyMSIgeDI9IjUwIiB5Mj0iMTIiIHRyYW5zZm9ybT0icm90YXRlKDUwIDUwIDQ4KSIgLz48bGluZSB4MT0iNTAiIHkxPSIyMSIgeDI9IjUwIiB5Mj0iMTIiIHRyYW5zZm9ybT0icm90YXRlKDc1IDUwIDQ4KSIgLz48bGluZSB4MT0iNTAiIHkxPSIyMSIgeDI9IjUwIiB5Mj0iMTIiIHRyYW5zZm9ybT0icm90YXRlKDEwMCA1MCA0OCkiIC8+PGxpbmUgeDE9IjUwIiB5MT0iMjEiIHgyPSI1MCIgeTI9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjUgNTAgNDgpIiAvPjxsaW5lIHgxPSI1MCIgeTE9IjIxIiB4Mj0iNTAiIHkyPSIxMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTUwIDUwIDQ4KSIgLz48bGluZSB4MT0iNTAiIHkxPSIyMSIgeDI9IjUwIiB5Mj0iMTIiIHRyYW5zZm9ybT0icm90YXRlKC03NSA1MCA0OCkiIC8+PGxpbmUgeDE9IjUwIiB5MT0iMjEiIHgyPSI1MCIgeTI9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAwIDUwIDQ4KSIgLz48L2c+PC9nPjwvc3ZnPg=='); background-size:contain; background-repeat:no-repeat; background-position:center;"></view><text class="icon-label">标签</text></view>
+  </view>
+
+  <!-- 折叠态提示（非首次） -->
+  <view class="flash-hint" wx:if="{{!flashOpen && !flashFullscreen}}" bindtap="openFlash">
+    <text class="flash-hint-text">记录珍贵的一瞬间</text>
+  </view>
+
+<!-- 全屏闪记（仅首次进入） -->
+  <view class="flash-overlay" wx:if="{{flashOpen && flashFullscreen}}">
+    <view class="flash-skip" bindtap="closeFlash">跳过</view>
+    <view class="flash-full">
+      <textarea class="flash-input" value="{{flashContent}}" bindinput="onFlashInput" placeholder="记录珍贵的一瞬间" focus="{{focusKey > 0}}" maxlength="500" />
+    </view>
+    <view class="flash-bar">
+      <view class="voice-hold" bindtap="focusTextarea">
+        <view class="vh-mic-icon" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzNCIgeT0iMTUiIHdpZHRoPSIzMiIgaGVpZ2h0PSI0NiIgcng9IjE2Ii8+PGxpbmUgeDE9IjM0IiB5MT0iMjgiIHgyPSI0MiIgeTI9IjI4Ii8+PGxpbmUgeDE9IjU4IiB5MT0iMjgiIHgyPSI2NiIgeTI9IjI4Ii8+PGxpbmUgeDE9IjM0IiB5MT0iMzgiIHgyPSI0MiIgeTI9IjM4Ii8+PGxpbmUgeDE9IjU4IiB5MT0iMzgiIHgyPSI2NiIgeTI9IjM4Ii8+PGxpbmUgeDE9IjM0IiB5MT0iNDgiIHgyPSI0MiIgeTI9IjQ4Ii8+PGxpbmUgeDE9IjU4IiB5MT0iNDgiIHgyPSI2NiIgeTI9IjQ4Ii8+PHBhdGggZD0iTSAyMiw0NiBBIDI4LDI4IDAgMCwwIDc4LDQ2Ii8+PGxpbmUgeDE9IjUwIiB5MT0iNzQiIHgyPSI1MCIgeTI9Ijg1Ii8+PC9nPjwvc3ZnPg=='); background-size:contain; background-repeat:no-repeat; background-position:center;"></view>
+        <text class="voice-label">点击键盘右下方语音输入</text>
+      </view>
+      <view class="flash-save" bindtap="saveFlash">保存灵感</view>
+    </view>
+  </view>
+
+  <!-- 紧凑闪记（非首次进入，下滑弹出） -->
+  <view class="flash-wrap {{flashOpen && !flashFullscreen ? 'flash-expanded' : 'flash-collapsed'}}">
+    <view class="flash-area">
+      <textarea class="flash-input" value="{{flashContent}}" bindinput="onFlashInput" placeholder="记录珍贵的一瞬间" focus="{{focusKey > 0}}" maxlength="500" />
+      <view class="flash-bar">
+        <view class="voice-hold" bindtap="focusTextarea">
+          <view class="vh-mic-icon" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzNCIgeT0iMTUiIHdpZHRoPSIzMiIgaGVpZ2h0PSI0NiIgcng9IjE2Ii8+PGxpbmUgeDE9IjM0IiB5MT0iMjgiIHgyPSI0MiIgeTI9IjI4Ii8+PGxpbmUgeDE9IjU4IiB5MT0iMjgiIHgyPSI2NiIgeTI9IjI4Ii8+PGxpbmUgeDE9IjM0IiB5MT0iMzgiIHgyPSI0MiIgeTI9IjM4Ii8+PGxpbmUgeDE9IjU4IiB5MT0iMzgiIHgyPSI2NiIgeTI9IjM4Ii8+PGxpbmUgeDE9IjM0IiB5MT0iNDgiIHgyPSI0MiIgeTI9IjQ4Ii8+PGxpbmUgeDE9IjU4IiB5MT0iNDgiIHgyPSI2NiIgeTI9IjQ4Ii8+PHBhdGggZD0iTSAyMiw0NiBBIDI4LDI4IDAgMCwwIDc4LDQ2Ii8+PGxpbmUgeDE9IjUwIiB5MT0iNzQiIHgyPSI1MCIgeTI9Ijg1Ii8+PC9nPjwvc3ZnPg=='); background-size:contain; background-repeat:no-repeat; background-position:center;"></view>
+          <text class="voice-label">点击键盘右下方语音输入</text>
+        </view>
+        <view class="flash-save" bindtap="saveFlash">保存灵感</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 笔记瀑布流 -->
+  <view class="section">
+    <text class="section-sub" wx:if="{{notes.length === 0}}">还没有记录</text>
+
+    <view class="note-card" wx:for="{{notes}}" wx:key="id" bindtap="openNote" data-id="{{item.id}}">
+      <view class="note-body">
+        <text class="note-content">{{item.content}}</text>
+        <view class="note-footer">
+          <view class="note-tags">
+            <text class="tag-sm" wx:for="{{item.tagNames}}" wx:key="*this" wx:for-item="tn" wx:for-index="ti" style="background:{{item.tagColors[ti]}};">{{tn}}</text>
+          </view>
+          <view class="note-right">
+            <text class="note-date-label">{{item.date}}</text>
+            <view class="visi-dot" wx:if="{{item.visibility === 'public'}}" style="background:#4a9c6c;"></view>
+            <text class="note-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 底部固定栏 -->
+  <view class="bottom-bar">
+    <view class="cute-icon ico-svg-wrap" bindtap="doImportExport" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCA5MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjkwIj4KICA8cGF0aCBkPSJNMTAgMzAgTDE1IDE1IEw2MCAxNSBMNjUgMzAgTDEwIDMwIFoiIGZpbGw9IiNCOEM4RTAiIHN0cm9rZT0iIzFFMUUxRSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cmVjdCB4PSIxMCIgeT0iMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI0NSIgcng9IjYiIGZpbGw9IiNDNUQ1QzAiIHN0cm9rZT0iIzFFMUUxRSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8bGluZSB4MT0iNDUiIHkxPSI0MiIgeDI9IjQ1IiB5Mj0iNjIiIHN0cm9rZT0iIzFFMUUxRSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cG9seWxpbmUgcG9pbnRzPSIzNSw1MiA0NSw0MiA1NSw1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUxRTFFIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K');"></view>
+
+    <view class="cute-icon ico-svg-wrap" bindtap="newNote" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCA5MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjkwIj4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ1IiByPSIzOCIgZmlsbD0iI0U4RTBDMCIgc3Ryb2tlPSIjMUUxRTFFIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8bGluZSB4MT0iNDUiIHkxPSIyMiIgeDI9IjQ1IiB5Mj0iNjgiIHN0cm9rZT0iIzFFMUUxRSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMjIiIHkxPSI0NSIgeDI9IjY4IiB5Mj0iNDUiIHN0cm9rZT0iIzFFMUUxRSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==');"></view>
+
+    <view class="cute-icon ico-svg-wrap" bindtap="openCamera" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iODAiPgogIDxyZWN0IHg9IjE1IiB5PSIyNSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjQ1IiByeD0iOCIgZmlsbD0iI0I4QzhFMCIgc3Ryb2tlPSIjMUUxRTFFIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxyZWN0IHg9IjM1IiB5PSIxNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjQjhDOEUwIiBzdHJva2U9IiMxRTFFMUUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI0OCIgcj0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFMUUxRSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI0OCIgcj0iNiIgZmlsbD0iIzFFMUUxRSIvPgogIDxjaXJjbGUgY3g9IjcyIiBjeT0iMzIiIHI9IjMiIGZpbGw9IiNFMEM4QzQiLz4KPC9zdmc+Cg==');"></view>
+  </view>
+
+  <!-- 月历弹窗 -->
+  <view class="month-overlay" wx:if="{{showMonth}}" bindtap="closeMonth">
+    <view class="month-panel" catchtap="">
+      <view class="month-header">
+        <text class="month-arrow" bindtap="prevMonth">‹</text>
+        <text class="month-title">{{monthTitle}}</text>
+        <text class="month-arrow" bindtap="nextMonth">›</text>
+      </view>
+      <view class="month-grid">
+        <text class="month-dow" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+        <view class="month-cell {{item.isToday ? 'm-today' : ''}} {{item.date === selected ? 'm-active' : ''}} {{item.outMonth ? 'm-out' : ''}}"
+          wx:for="{{monthDays}}" wx:key="date" bindtap="pickMonthDay" data-date="{{item.date}}">
+          <text class="m-day">{{item.day}}</text>
+          <text class="m-count" wx:if="{{item.count > 0}}">({{item.count}})</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签筛选弹窗 -->
+  <view class="tagflt-overlay" wx:if="{{showTagList}}" bindtap="closeTagFilter">
+    <view class="tagflt-panel" catchtap="">
+      <text class="tagflt-title">按标签筛选</text>
+      <text class="tagflt-clear" bindtap="clearTagFilter">显示全部</text>
+      <view class="tagflt-grid">
+        <view class="tagflt-item {{filterTag === item.key ? 'tf-active' : ''}}" wx:for="{{allTagList}}" wx:key="key" bindtap="pickTagFilter" data-key="{{item.key}}" data-name="{{item.name}}" style="background:{{item.color}}15; color:{{item.color}}; border-color:{{item.color}}30;">
+          <text>{{item.name}}</text>
+          <text class="tf-count">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

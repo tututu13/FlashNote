@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="header">
+    <image class="header-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+    <text class="header-name">{{nickname || '笔记分享'}}</text>
+    <text class="header-count">{{notes.length}} 篇公开笔记</text>
+  </view>
+  <view class="note-list">
+    <view class="note-card" wx:for="{{notes}}" wx:key="id">
+      <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="note-img" />
+      <view class="note-body">
+        <text class="note-content">{{item.content}}</text>
+        <view class="note-footer">
+          <text class="note-date">{{item.date}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="empty" wx:if="{{notes.length === 0}}">还没有公开笔记</text>
+  </view>
+</view>
